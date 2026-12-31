@@ -4,6 +4,14 @@ import requests
 import pandas as pd
 import plotly.express as px
 from io import BytesIO
+import os
+
+API_URL = st.secrets.get(
+    "API_URL",
+    os.getenv("API_URL", "http://127.0.0.1:8000")
+).rstrip("/")
+
+st.sidebar.write("Connected API:", API_URL)
 
 # ==========================================
 # 1. PAGE CONFIGURATION
